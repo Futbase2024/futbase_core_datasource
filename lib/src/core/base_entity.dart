@@ -5,6 +5,13 @@ import 'package:equatable/equatable.dart';
 /// All entities must extend this class to ensure consistency
 /// across the datasource layer
 abstract class BaseEntity extends Equatable {
+
+  /// Creates a new [BaseEntity] instance
+  const BaseEntity({
+    required this.id,
+    required this.createdAt,
+    this.updatedAt,
+  });
   /// Unique identifier for the entity
   final String id;
 
@@ -13,13 +20,6 @@ abstract class BaseEntity extends Equatable {
 
   /// When the entity was last updated
   final DateTime? updatedAt;
-
-  /// Creates a new [BaseEntity] instance
-  const BaseEntity({
-    required this.id,
-    required this.createdAt,
-    this.updatedAt,
-  });
 
   /// Converts the entity to a JSON map
   Map<String, dynamic> toJson();

@@ -2,6 +2,73 @@ import '../../core/base_entity.dart';
 
 /// Entity representing a user (tusuarios)
 class UsuariosEntity extends BaseEntity {
+
+  const UsuariosEntity({
+    required super.id,
+    required this.nombre,
+    required this.apellidos,
+    required this.email,
+    required this.idclub,
+    required this.idequipo,
+    this.telefono,
+    this.dni,
+    this.user,
+    this.password,
+    this.uid,
+    this.photourl,
+    this.idtemporada,
+    required this.permisos,
+    this.observaciones,
+    this.dorsal,
+    this.idjugador,
+    this.idempresa,
+    this.notificar,
+    this.estadisticas,
+    this.entrenamientos,
+    this.partidos,
+    this.tallapeso,
+    this.lesiones,
+    this.cuotas,
+    this.valoracion,
+    this.valpartidos,
+    this.valentrenos,
+    required required super.createdAt,
+    super.updatedAt,
+  });
+
+  factory UsuariosEntity.fromJson(Map<String, dynamic> json) {
+    return UsuariosEntity(
+      id: json['id'].toString(),
+      nombre: json['nombre'] as String,
+      apellidos: json['apellidos'] as String,
+      email: json['email'] as String,
+      idclub: json['idclub'] as int,
+      idequipo: json['idequipo'] as int,
+      telefono: json['telefono'] as String?,
+      dni: json['dni'] as String?,
+      user: json['user'] as String?,
+      password: json['password'] as String?,
+      uid: json['uid'] as String?,
+      photourl: json['photourl'] as String?,
+      idtemporada: json['idtemporada'] as int?,
+      permisos: json['permisos'] as int,
+      observaciones: json['observaciones'] as String?,
+      dorsal: json['dorsal'] as int?,
+      idjugador: json['idjugador'] as int?,
+      idempresa: json['idempresa'] as int?,
+      notificar: json['notificar'] as int?,
+      estadisticas: json['estadisticas'] as int?,
+      entrenamientos: json['entrenamientos'] as int?,
+      partidos: json['partidos'] as int?,
+      tallapeso: json['tallapeso'] as int?,
+      lesiones: json['lesiones'] as int?,
+      cuotas: json['cuotas'] as int?,
+      valoracion: (json['valoracion'] as num?)?.toDouble(),
+      valpartidos: (json['valpartidos'] as num?)?.toDouble(),
+      valentrenos: (json['valentrenos'] as num?)?.toDouble(),
+      createdAt: DateTime.now(),
+    );
+  }
   /// First name
   final String nombre;
 
@@ -83,39 +150,6 @@ class UsuariosEntity extends BaseEntity {
   /// Training valuations
   final double? valentrenos;
 
-  const UsuariosEntity({
-    required super.id,
-    required this.nombre,
-    required this.apellidos,
-    required this.email,
-    required this.idclub,
-    required this.idequipo,
-    this.telefono,
-    this.dni,
-    this.user,
-    this.password,
-    this.uid,
-    this.photourl,
-    this.idtemporada,
-    required this.permisos,
-    this.observaciones,
-    this.dorsal,
-    this.idjugador,
-    this.idempresa,
-    this.notificar,
-    this.estadisticas,
-    this.entrenamientos,
-    this.partidos,
-    this.tallapeso,
-    this.lesiones,
-    this.cuotas,
-    this.valoracion,
-    this.valpartidos,
-    this.valentrenos,
-    super.createdAt,
-    super.updatedAt,
-  });
-
   /// Full name getter
   String get nombreCompleto => '$nombre $apellidos';
 
@@ -151,40 +185,6 @@ class UsuariosEntity extends BaseEntity {
       'valpartidos': valpartidos,
       'valentrenos': valentrenos,
     };
-  }
-
-  factory UsuariosEntity.fromJson(Map<String, dynamic> json) {
-    return UsuariosEntity(
-      id: json['id'].toString(),
-      nombre: json['nombre'] as String,
-      apellidos: json['apellidos'] as String,
-      email: json['email'] as String,
-      idclub: json['idclub'] as int,
-      idequipo: json['idequipo'] as int,
-      telefono: json['telefono'] as String?,
-      dni: json['dni'] as String?,
-      user: json['user'] as String?,
-      password: json['password'] as String?,
-      uid: json['uid'] as String?,
-      photourl: json['photourl'] as String?,
-      idtemporada: json['idtemporada'] as int?,
-      permisos: json['permisos'] as int,
-      observaciones: json['observaciones'] as String?,
-      dorsal: json['dorsal'] as int?,
-      idjugador: json['idjugador'] as int?,
-      idempresa: json['idempresa'] as int?,
-      notificar: json['notificar'] as int?,
-      estadisticas: json['estadisticas'] as int?,
-      entrenamientos: json['entrenamientos'] as int?,
-      partidos: json['partidos'] as int?,
-      tallapeso: json['tallapeso'] as int?,
-      lesiones: json['lesiones'] as int?,
-      cuotas: json['cuotas'] as int?,
-      valoracion: (json['valoracion'] as num?)?.toDouble(),
-      valpartidos: (json['valpartidos'] as num?)?.toDouble(),
-      valentrenos: (json['valentrenos'] as num?)?.toDouble(),
-      createdAt: DateTime.now(),
-    );
   }
 
   @override

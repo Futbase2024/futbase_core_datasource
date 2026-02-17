@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../utils/typedefs/typedefs.dart';
+import '../../utils/typedefs/typedefs.dart';
 import 'categorias_contract.dart';
 import 'implementations/supabase/categorias_supabase_impl.dart';
 

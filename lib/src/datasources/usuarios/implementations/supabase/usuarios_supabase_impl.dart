@@ -3,14 +3,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../usuarios_contract.dart';
 import '../../usuarios_entity.dart';
 import 'usuarios_supabase_model.dart';
-import '../../../utils/exceptions/exceptions.dart';
+import '../../../../utils/exceptions/exceptions.dart';
 
 /// Supabase implementation of [UsuariosDataSource]
 class SupabaseUsuariosDataSource implements UsuariosDataSource {
-  final SupabaseClient _client;
 
   SupabaseUsuariosDataSource({SupabaseClient? client})
       : _client = client ?? Supabase.instance.client;
+  final SupabaseClient _client;
 
   @override
   Future<List<UsuariosEntity>> getAll() async {

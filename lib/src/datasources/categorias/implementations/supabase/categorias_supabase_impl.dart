@@ -3,16 +3,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../categorias_contract.dart';
 import '../../categorias_entity.dart';
 import 'categorias_supabase_model.dart';
-import '../../../utils/exceptions/exceptions.dart';
+import '../../../../utils/exceptions/exceptions.dart';
 
 /// Supabase implementation of [CategoriasDataSource]
 class SupabaseCategoriasDataSource implements CategoriasDataSource {
-  /// Supabase client instance
-  final SupabaseClient _client;
 
   /// Creates a new [SupabaseCategoriasDataSource]
   SupabaseCategoriasDataSource({SupabaseClient? client})
       : _client = client ?? Supabase.instance.client;
+  /// Supabase client instance
+  final SupabaseClient _client;
 
   @override
   Future<List<CategoriasEntity>> getAll() async {

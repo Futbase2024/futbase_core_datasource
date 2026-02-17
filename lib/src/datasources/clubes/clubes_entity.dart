@@ -2,6 +2,62 @@ import '../../core/base_entity.dart';
 
 /// Entity representing a club (tclubes)
 class ClubesEntity extends BaseEntity {
+
+  /// Creates a new [ClubesEntity]
+  const ClubesEntity({
+    required super.id,
+    required this.club,
+    this.ncorto,
+    required this.codigo,
+    required this.cif,
+    required this.domicilio,
+    this.cpostal,
+    required this.telefono,
+    required this.email,
+    required this.web,
+    required this.escudo,
+    this.idcampo,
+    required this.idlocalidad,
+    required this.idprovincia,
+    this.validado,
+    this.asociado,
+    this.primeraeq,
+    this.segundaeq,
+    this.terceraeq,
+    this.primeraeqpor,
+    this.segundaeqpor,
+    this.terceraeqpor,
+    required required super.createdAt,
+    super.updatedAt,
+  });
+
+  /// Creates a [ClubesEntity] from JSON data
+  factory ClubesEntity.fromJson(Map<String, dynamic> json) {
+    return ClubesEntity(
+      id: json['id'].toString(),
+      club: json['club'] as String,
+      ncorto: json['ncorto'] as String?,
+      codigo: json['codigo'] as String,
+      cif: json['cif'] as String,
+      domicilio: json['domicilio'] as String,
+      cpostal: json['cpostal'] as int?,
+      telefono: json['telefono'] as String,
+      email: json['email'] as String,
+      web: json['web'] as String,
+      escudo: json['escudo'] as String,
+      idcampo: json['idcampo'] as int?,
+      idlocalidad: json['idlocalidad'] as int,
+      idprovincia: json['idprovincia'] as int,
+      validado: json['validado'] as int?,
+      asociado: json['asociado'] as int?,
+      primeraeq: json['primeraeq'] as int?,
+      segundaeq: json['segundaeq'] as int?,
+      terceraeq: json['terceraeq'] as int?,
+      primeraeqpor: json['primeraeqpor'] as int?,
+      segundaeqpor: json['segundaeqpor'] as int?,
+      terceraeqpor: json['terceraeqpor'] as int?,
+    );
+  }
   /// Club name
   final String club;
 
@@ -65,34 +121,6 @@ class ClubesEntity extends BaseEntity {
   /// Third team percentage
   final int? terceraeqpor;
 
-  /// Creates a new [ClubesEntity]
-  const ClubesEntity({
-    required super.id,
-    required this.club,
-    this.ncorto,
-    required this.codigo,
-    required this.cif,
-    required this.domicilio,
-    this.cpostal,
-    required this.telefono,
-    required this.email,
-    required this.web,
-    required this.escudo,
-    this.idcampo,
-    required this.idlocalidad,
-    required this.idprovincia,
-    this.validado,
-    this.asociado,
-    this.primeraeq,
-    this.segundaeq,
-    this.terceraeq,
-    this.primeraeqpor,
-    this.segundaeqpor,
-    this.terceraeqpor,
-    super.createdAt,
-    super.updatedAt,
-  });
-
   @override
   Map<String, dynamic> toJson() {
     return {
@@ -119,34 +147,6 @@ class ClubesEntity extends BaseEntity {
       'segundaeqpor': segundaeqpor,
       'terceraeqpor': terceraeqpor,
     };
-  }
-
-  /// Creates a [ClubesEntity] from JSON data
-  factory ClubesEntity.fromJson(Map<String, dynamic> json) {
-    return ClubesEntity(
-      id: json['id'].toString(),
-      club: json['club'] as String,
-      ncorto: json['ncorto'] as String?,
-      codigo: json['codigo'] as String,
-      cif: json['cif'] as String,
-      domicilio: json['domicilio'] as String,
-      cpostal: json['cpostal'] as int?,
-      telefono: json['telefono'] as String,
-      email: json['email'] as String,
-      web: json['web'] as String,
-      escudo: json['escudo'] as String,
-      idcampo: json['idcampo'] as int?,
-      idlocalidad: json['idlocalidad'] as int,
-      idprovincia: json['idprovincia'] as int,
-      validado: json['validado'] as int?,
-      asociado: json['asociado'] as int?,
-      primeraeq: json['primeraeq'] as int?,
-      segundaeq: json['segundaeq'] as int?,
-      terceraeq: json['terceraeq'] as int?,
-      primeraeqpor: json['primeraeqpor'] as int?,
-      segundaeqpor: json['segundaeqpor'] as int?,
-      terceraeqpor: json['terceraeqpor'] as int?,
-    );
   }
 
   @override

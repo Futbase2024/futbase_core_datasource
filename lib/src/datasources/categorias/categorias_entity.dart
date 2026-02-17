@@ -17,9 +17,20 @@ class CategoriasEntity extends BaseEntity {
     required this.categoria,
     this.edad1,
     this.edad2,
-    super.createdAt,
+    required super.createdAt,
     super.updatedAt,
   });
+
+  /// Creates a [CategoriasEntity] from JSON data
+  factory CategoriasEntity.fromJson(Map<String, dynamic> json) {
+    return CategoriasEntity(
+      id: json['id'].toString(),
+      categoria: json['categoria'] as String,
+      edad1: json['edad1'] as int?,
+      edad2: json['edad2'] as int?,
+      createdAt: DateTime.now(),
+    );
+  }
 
   @override
   Map<String, dynamic> toJson() {
@@ -29,16 +40,6 @@ class CategoriasEntity extends BaseEntity {
       'edad1': edad1,
       'edad2': edad2,
     };
-  }
-
-  /// Creates a [CategoriasEntity] from JSON data
-  factory CategoriasEntity.fromJson(Map<String, dynamic> json) {
-    return CategoriasEntity(
-      id: json['id'].toString(),
-      categoria: json['categoria'] as String,
-      edad1: json['edad1'] as int?,
-      edad2: json['edad2'] as int?,
-    );
   }
 
   @override

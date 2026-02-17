@@ -1,5 +1,13 @@
 /// Base exception for all datasource-related errors
 class DatasourceException implements Exception {
+
+  /// Creates a new [DatasourceException]
+  const DatasourceException({
+    required this.message,
+    this.originalError,
+    this.stackTrace,
+    this.code,
+  });
   /// Error message
   final String message;
 
@@ -11,14 +19,6 @@ class DatasourceException implements Exception {
 
   /// Error code for categorization
   final String? code;
-
-  /// Creates a new [DatasourceException]
-  const DatasourceException({
-    required this.message,
-    this.originalError,
-    this.stackTrace,
-    this.code,
-  });
 
   @override
   String toString() {
@@ -35,8 +35,6 @@ class DatasourceException implements Exception {
 
 /// Exception thrown when an entity is not found
 class EntityNotFoundException extends DatasourceException {
-  /// The ID that was searched for
-  final String entityId;
 
   /// Creates a new [EntityNotFoundException]
   const EntityNotFoundException({
@@ -47,15 +45,12 @@ class EntityNotFoundException extends DatasourceException {
           message: 'Entity not found',
           code: 'ENTITY_NOT_FOUND',
         );
+  /// The ID that was searched for
+  final String entityId;
 }
 
 /// Exception thrown when a duplicate entity is detected
 class DuplicateEntityException extends DatasourceException {
-  /// The field that has the duplicate value
-  final String field;
-
-  /// The duplicate value
-  final dynamic value;
 
   /// Creates a new [DuplicateEntityException]
   const DuplicateEntityException({
@@ -67,12 +62,15 @@ class DuplicateEntityException extends DatasourceException {
           message: 'Duplicate entity detected for field: $field',
           code: 'DUPLICATE_ENTITY',
         );
+  /// The field that has the duplicate value
+  final String field;
+
+  /// The duplicate value
+  final dynamic value;
 }
 
 /// Exception thrown when validation fails
 class ValidationException extends DatasourceException {
-  /// Validation errors by field
-  final Map<String, String> errors;
 
   /// Creates a new [ValidationException]
   const ValidationException({
@@ -83,6 +81,8 @@ class ValidationException extends DatasourceException {
           message: 'Validation failed',
           code: 'VALIDATION_ERROR',
         );
+  /// Validation errors by field
+  final Map<String, String> errors;
 }
 
 /// Exception thrown when connection to datasource fails

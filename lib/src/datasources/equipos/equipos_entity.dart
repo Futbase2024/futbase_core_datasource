@@ -2,6 +2,44 @@ import '../../core/base_entity.dart';
 
 /// Entity representing a team (tequipos)
 class EquiposEntity extends BaseEntity {
+
+  const EquiposEntity({
+    required super.id,
+    required this.equipo,
+    this.ncorto,
+    required this.idcategoria,
+    required this.idtemporada,
+    required this.idclub,
+    this.titulares,
+    this.minutos,
+    this.camiseta,
+    this.informe,
+    this.informeestadisticas,
+    this.informeestadisticasjug,
+    this.informejugadores,
+    this.sistema,
+    required required super.createdAt,
+    super.updatedAt,
+  });
+
+  factory EquiposEntity.fromJson(Map<String, dynamic> json) {
+    return EquiposEntity(
+      id: json['id'].toString(),
+      equipo: json['equipo'] as String,
+      ncorto: json['ncorto'] as String?,
+      idcategoria: json['idcategoria'] as int,
+      idtemporada: json['idtemporada'] as int,
+      idclub: json['idclub'] as int,
+      titulares: json['titulares'] as int?,
+      minutos: json['minutos'] as int?,
+      camiseta: json['camiseta'] as int?,
+      informe: json['informe'] as String?,
+      informeestadisticas: json['informeestadisticas'] as String?,
+      informeestadisticasjug: json['informeestadisticasjug'] as String?,
+      informejugadores: json['informejugadores'] as String?,
+      sistema: json['sistema'] as String?,
+    );
+  }
   /// Team name
   final String equipo;
 
@@ -41,25 +79,6 @@ class EquiposEntity extends BaseEntity {
   /// System/tactics
   final String? sistema;
 
-  const EquiposEntity({
-    required super.id,
-    required this.equipo,
-    this.ncorto,
-    required this.idcategoria,
-    required this.idtemporada,
-    required this.idclub,
-    this.titulares,
-    this.minutos,
-    this.camiseta,
-    this.informe,
-    this.informeestadisticas,
-    this.informeestadisticasjug,
-    this.informejugadores,
-    this.sistema,
-    super.createdAt,
-    super.updatedAt,
-  });
-
   @override
   Map<String, dynamic> toJson() {
     return {
@@ -78,25 +97,6 @@ class EquiposEntity extends BaseEntity {
       'informejugadores': informejugadores,
       'sistema': sistema,
     };
-  }
-
-  factory EquiposEntity.fromJson(Map<String, dynamic> json) {
-    return EquiposEntity(
-      id: json['id'].toString(),
-      equipo: json['equipo'] as String,
-      ncorto: json['ncorto'] as String?,
-      idcategoria: json['idcategoria'] as int,
-      idtemporada: json['idtemporada'] as int,
-      idclub: json['idclub'] as int,
-      titulares: json['titulares'] as int?,
-      minutos: json['minutos'] as int?,
-      camiseta: json['camiseta'] as int?,
-      informe: json['informe'] as String?,
-      informeestadisticas: json['informeestadisticas'] as String?,
-      informeestadisticasjug: json['informeestadisticasjug'] as String?,
-      informejugadores: json['informejugadores'] as String?,
-      sistema: json['sistema'] as String?,
-    );
   }
 
   @override
