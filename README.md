@@ -26,7 +26,7 @@ Or via git:
 dependencies:
   futbase_core_datasource:
     git:
-      url: https://github.com/your-org/futbase_core_datasource.git
+      url: https://github.com/Futbase2024/futbase_core_datasource.git
       ref: main
 ```
 
